@@ -43,7 +43,7 @@ nav.main a.on{border-color:var(--yel);color:var(--yel)}
 .motto{font-family:'Nanum Brush Script',cursive;color:#ffe08a;font-size:clamp(46px,12vw,78px);line-height:1;text-align:center;margin:20px 0 6px;text-shadow:0 3px 14px rgba(0,0,0,.5)}
 .motto{margin-bottom:34px}.motto small{display:block;color:#ffb48a;font-size:.62em;margin-bottom:6px}
 .verse{font-size:14px;color:#dfe7ea;text-align:center;margin:8px 0 34px;opacity:.9}
-.date{font-size:15px;color:#fff;background:rgba(0,0,0,.28);padding:4px 14px;border-radius:20px;margin-bottom:16px}
+.date{margin-bottom:16px}.date select{font:inherit;font-size:16px;color:#fff;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.4);border-radius:22px;padding:8px 16px;min-height:44px}.date option{color:#111}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .btns{width:100%;max-width:560px;display:grid;gap:10px}
 .btns a{display:block;background:var(--yel);color:#1b1b1b;text-align:center;text-decoration:none;font-size:20px;font-weight:700;padding:11px 10px;border-radius:5px;box-shadow:0 3px 10px rgba(0,0,0,.25)}
 .btns a span{font-weight:500;font-size:15px;margin-left:6px;opacity:.75}
@@ -58,7 +58,7 @@ nav.main a.on{border-color:var(--yel);color:var(--yel)}
   <div class="drawer" id="drawer"></div>
   <nav class="main" id="nav"></nav>
   <section class="home" id="v-home">
-    <div class="date" id="homeDate"></div>
+    <label class="date"><span class="sr">주보 날짜 선택</span><select id="pick" aria-label="주보 날짜 선택"></select></label>
     <h1 class="motto"><small>2026 표어</small>말씀으로 거룩하여지는 교회</h1>
     <div class="btns" id="btns"></div>
     <p class="foot-home">부산광역시 해운대구 해운대로 191번길 34-10 · 051-783-1004<br><a href="https://www.centum.org/">센텀장로교회 홈페이지</a></p>
@@ -91,8 +91,14 @@ nav.main a.on{border-color:var(--yel);color:var(--yel)}
 /* ======================================================
    매주 이 아래 내용만 고치면 됩니다.
    ====================================================== */
-const DATE = "2026년 12월 6일 주일";
-const WORSHIP = [
+/* 최근 주보 5개까지 보관합니다.
+   새 주보를 넣을 때: 아래 { 부터 }, 까지 한 주 묶음을 통째로 복사해서
+   맨 위(ISSUES = [ 바로 아래)에 붙여 넣고 내용을 고치세요.
+   6개가 넘으면 가장 오래된 주보는 자동으로 안 보입니다. (지워도 됩니다) */
+const ISSUES = [
+{ // ───── 한 주 묶음 시작 ─────
+DATE: "2026년 12월 6일 주일",
+WORSHIP: [
   {id:"sun1", name:"주일 1부 예배", time:"오전 9:00", rows:[
     ["인도","이효성 목사"],["입례송","113장"],["신앙고백","다같이"],["찬양","105장 (통105)"],
     ["기도","임상호 안수집사"],["봉헌","내게 있는 향유옥합 3절 · 다같이"],
@@ -110,34 +116,45 @@ const WORSHIP = [
     ["설교","이효성 목사"],["말씀","24. 성찬에 관하여 Ⅱ"],["축도","이효성 목사"]]},
   {id:"fri", name:"금요주보기도회", time:"오후 9:00", rows:[["찬양 인도","이성규 목사"],["기도회 인도","이성규 목사"],["장소","비전홀"]]},
   {id:"dawn", name:"새벽예배", time:"새벽 5:00", rows:[["주일 ~ 금요일","담당교역자"],["토요일","온라인 새벽예배"]]}
-];
-const NEWS = [
+],
+NEWS: [
   {t:"환영", items:["오늘 처음 오신 분들과 등록하신 분들을 진심으로 환영합니다.","처음 방문하신 분들은 1층 새가족실(101호)에 인도자와 함께 들러주시면 감사하겠습니다.","방문하신 모든 분들은 새가족교육 6주를 이수하셔야 정식교인으로 등록되실 수 있습니다."]},
   {t:"기도", items:["<b>미래</b>를 <b>준비</b>하는 교회 되게 하소서.","<b>2세</b>를 <b>책임</b>지는 교회 되게 하소서.","<b>선교</b>를 <b>우선</b>하는 교회가 되게 하소서."]},
   {t:"예배 & 모임", items:["오늘(6일)은 <b>대강절 둘째주일</b>입니다.","오늘(6일) 오후예배는 <b>7여전도회 헌신예배</b>로 모입니다.","<b>매주 금요일 금요중보기도회가 있습니다.</b> 시간·장소: 오후 9시, 비전홀","<b>예결산위원모임</b>이 있습니다. 시간·장소: 오후 1시, 새가족실","다음 주일(13일) <b>예결산심의 제직회</b>와 <b>기관총회</b>가 있습니다. 2027년도 새롭게 바뀌는 기관으로 모여주시길 바랍니다."]},
   {t:"알림", items:["다음 주일(13일) <b>평남노회 남선교회 부산연합회 정기총회</b>가 있습니다. 시간·장소: 오후 3시, 구남교회","다음 주일(13일) <b>교회 회계감사</b>가 있습니다.","<b>[2027년도 변화되는 교회생활 안내]</b> 새벽예배 시간이 오전 5시 30분으로 변경됩니다. 주일새벽예배는 개인기도시간을 드리는 것으로 변경됩니다.","교회 김장에 함께해주신 모든 분들께 감사드립니다.","<b>2027년도 달력</b>이 나왔습니다. 사랑방 리더를 통해 받아가주시길 바랍니다."]},
   {t:"12월 교회주요행사", items:["6일(주일) 대강절 둘째주일, 예결산위원모임","13일(주일) 대강절 셋째주일, 기관별 정기총회, 예결산 심의제직회, 남선교회 연합회 정기총회","20일(주일) 대강절 넷째주일, 성탄큰잔치, 예결산 심의공동의회, 정기당회","25일(금) 성탄절, 성탄새벽예배, 성탄축하예배, 성탄칸타타, 청기지임명","27일(주일) 은퇴찬하예식, 사랑방큰모임","31일 블레싱데이, 송구영신예배"]}
-];
-const MEMBERS = [
+],
+MEMBERS: [
   {t:"생일", items:["정형도 김남기 김종란 홍해숙 정미희 조은희 차선용 김재희"]},
   {t:"감사", items:["금일 반찬 채소: 강태옥, 김지영A 성도","떡, 과일: 박재섭 안수집사, 심옥점 권사"]},
   {t:"별세", items:["故 김성식 님 (최인호 성도 빙부)"]},
   {t:"결혼", items:["<b>신충훈 형제</b> (신만우 안수집사, 김경희 집사 아들) · 12월 12일(토) 오후 2시 30분 · 디엘웨딩홀 3층 아모르홀 · 교회출발 오후 1시 30분","<b>정서윤 자매</b> (정진일, 조은주 집사 딸) · 12월 12일(토) 오후 4시 · 컨벤호텔 1층 브리에가든홀 · 교회출발 오후 1시 30분"]}
+]
+}, // ───── 한 주 묶음 끝 ─────
+
 ];
 /* ====================================================== */
 
 const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const MENU = [["home","홈"],["news","교회소식"],["members","교우동정"]];
-document.getElementById('homeDate').textContent = DATE;
+const LIST = ISSUES.slice(0,5);
+let cur = 0;
 document.getElementById('nav').innerHTML = MENU.map(([h,t])=>`<a href="#${h}" data-h="${h}">${t}</a>`).join('');
-document.getElementById('drawer').innerHTML = MENU.concat(WORSHIP.map(w=>[w.id,w.name])).map(([h,t])=>`<a href="#${h}">${esc(t)}</a>`).join('');
-document.getElementById('btns').innerHTML = WORSHIP.map(w=>`<a href="#${w.id}">${esc(w.name)}<span>${esc(w.time)}</span></a>`).join('');
 const back = `<a class="back" href="#home">← 처음으로</a>`;
 const boxes = list => list.map(b=>`<div class="box"><h3>${esc(b.t)}</h3><ul>${b.items.map(i=>`<li>${i}</li>`).join('')}</ul></div>`).join('');
-document.getElementById('pages').innerHTML =
-  WORSHIP.map(w=>`<section class="page" id="v-${w.id}"><h2>${esc(DATE.replace(' 주일',''))} ${esc(w.name)}</h2>${w.note?`<p class="lead">${esc(w.note)}</p>`:'<p class="lead"></p>'}<ul class="rows"><li><span class="k">예배시간</span><span class="v">${esc(w.time)}</span></li>${w.rows.map(([k,v])=>`<li class="${k==='말씀'?'title':''}"><span class="k">${esc(k)}</span><span class="v">${esc(v)}</span></li>`).join('')}</ul>${back}</section>`).join('')
-  + `<section class="page" id="v-news"><h2>교회소식</h2><p class="lead">${esc(DATE)}</p>${boxes(NEWS)}${back}</section>`
-  + `<section class="page" id="v-members"><h2>교우동정</h2><p class="lead">${esc(DATE)}</p>${boxes(MEMBERS)}${back}</section>`;
+const pick = document.getElementById('pick');
+pick.innerHTML = LIST.map((x,i)=>`<option value="${i}">${esc(x.DATE)}${i===0?' (최신)':''}</option>`).join('');
+pick.addEventListener('change',()=>{cur=+pick.value; render(); route();});
+function render(){
+  const {DATE,WORSHIP,NEWS,MEMBERS} = LIST[cur];
+  document.getElementById('drawer').innerHTML = MENU.concat(WORSHIP.map(w=>[w.id,w.name])).map(([h,t])=>`<a href="#${h}">${esc(t)}</a>`).join('');
+  document.getElementById('btns').innerHTML = WORSHIP.map(w=>`<a href="#${w.id}">${esc(w.name)}<span>${esc(w.time)}</span></a>`).join('');
+  document.getElementById('pages').innerHTML =
+    WORSHIP.map(w=>`<section class="page" id="v-${w.id}"><h2>${esc(DATE.replace(' 주일',''))} ${esc(w.name)}</h2>${w.note?`<p class="lead">${esc(w.note)}</p>`:'<p class="lead"></p>'}<ul class="rows"><li><span class="k">예배시간</span><span class="v">${esc(w.time)}</span></li>${w.rows.map(([k,v])=>`<li class="${k==='말씀'?'title':''}"><span class="k">${esc(k)}</span><span class="v">${esc(v)}</span></li>`).join('')}</ul>${back}</section>`).join('')
+    + `<section class="page" id="v-news"><h2>교회소식</h2><p class="lead">${esc(DATE)}</p>${boxes(NEWS)}${back}</section>`
+    + `<section class="page" id="v-members"><h2>교우동정</h2><p class="lead">${esc(DATE)}</p>${boxes(MEMBERS)}${back}</section>`;
+}
+render();
 
 const home = document.getElementById('v-home');
 function route(){
