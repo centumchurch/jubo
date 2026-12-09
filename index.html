@@ -124,11 +124,10 @@ const MEMBERS = [
   {t:"별세", items:["故 김성식 님 (최인호 성도 빙부)"]},
   {t:"결혼", items:["<b>신충훈 형제</b> (신만우 안수집사, 김경희 집사 아들) · 12월 12일(토) 오후 2시 30분 · 디엘웨딩홀 3층 아모르홀 · 교회출발 오후 1시 30분","<b>정서윤 자매</b> (정진일, 조은주 집사 딸) · 12월 12일(토) 오후 4시 · 컨벤호텔 1층 브리에가든홀 · 교회출발 오후 1시 30분"]}
 ];
-const COLUMN = {title:"목회칼럼", body:"이번 주 목회칼럼이 올라오면 이곳에 실립니다."};
 /* ====================================================== */
 
 const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const MENU = [["home","홈"],["news","교회소식"],["members","교우동정"],["column","목회칼럼"]];
+const MENU = [["home","홈"],["news","교회소식"],["members","교우동정"]];
 document.getElementById('homeDate').textContent = DATE;
 document.getElementById('nav').innerHTML = MENU.map(([h,t])=>`<a href="#${h}" data-h="${h}">${t}</a>`).join('');
 document.getElementById('drawer').innerHTML = MENU.concat(WORSHIP.map(w=>[w.id,w.name])).map(([h,t])=>`<a href="#${h}">${esc(t)}</a>`).join('');
@@ -138,8 +137,7 @@ const boxes = list => list.map(b=>`<div class="box"><h3>${esc(b.t)}</h3><ul>${b.
 document.getElementById('pages').innerHTML =
   WORSHIP.map(w=>`<section class="page" id="v-${w.id}"><h2>${esc(DATE.replace(' 주일',''))} ${esc(w.name)}</h2>${w.note?`<p class="lead">${esc(w.note)}</p>`:'<p class="lead"></p>'}<ul class="rows"><li><span class="k">예배시간</span><span class="v">${esc(w.time)}</span></li>${w.rows.map(([k,v])=>`<li class="${k==='말씀'?'title':''}"><span class="k">${esc(k)}</span><span class="v">${esc(v)}</span></li>`).join('')}</ul>${back}</section>`).join('')
   + `<section class="page" id="v-news"><h2>교회소식</h2><p class="lead">${esc(DATE)}</p>${boxes(NEWS)}${back}</section>`
-  + `<section class="page" id="v-members"><h2>교우동정</h2><p class="lead">${esc(DATE)}</p>${boxes(MEMBERS)}${back}</section>`
-  + `<section class="page" id="v-column"><h2>${esc(COLUMN.title)}</h2><p class="lead">${esc(DATE)}</p><div class="box"><p>${esc(COLUMN.body)}</p></div>${back}</section>`;
+  + `<section class="page" id="v-members"><h2>교우동정</h2><p class="lead">${esc(DATE)}</p>${boxes(MEMBERS)}${back}</section>`;
 
 const home = document.getElementById('v-home');
 function route(){
