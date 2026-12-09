@@ -4,71 +4,159 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>센텀장로교회 주보</title>
+<meta name="claude:search" content="센텀장로교회의 모바일 온라인 주보입니다. 첫 화면의 노란 버튼으로 주일·수요·금요·새벽 예배 순서를 보고, 위 메뉴로 교회소식과 교우동정을 봅니다. 교회 사진 위에 붓글씨 표어가 있는 어두운 첫 화면과 흰 바탕 예배순서 표로 되어 있습니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Brush+Script&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-  body{margin:0;background:#eef2f7;font-family:'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#222;line-height:1.7}
-  .wrap{max-width:640px;margin:0 auto;background:#fff;min-height:100vh}
-  header{background:#1a2070;color:#fff;text-align:center;padding:36px 20px 28px}
-  header h1{margin:0;font-size:28px}
-  header p{margin:6px 0 0;opacity:.85}
-  section{padding:22px 22px;border-bottom:8px solid #eef2f7}
-  h2{font-size:19px;color:#1a2070;margin:0 0 12px;border-left:5px solid #cd9b50;padding-left:10px}
-  table{width:100%;border-collapse:collapse}
-  td{padding:7px 4px;border-bottom:1px solid #eee;vertical-align:top}
-  td:first-child{width:34%;color:#555}
-  .verse{background:#f7f3ea;border-radius:10px;padding:16px;text-align:center}
-  ul{margin:0;padding-left:20px}
-  footer{text-align:center;color:#888;font-size:13px;padding:24px}
+/* VOICE: 따뜻하고 단정한 교회 안내
+   IDEA: 접어서 나눠 주던 종이 주보를 휴대폰 한 장에
+   PICTURE: 센텀장로교회 건물 사진 위 붓글씨 표어
+   COLOUR and TYPE: 짙은 청록 사진, 노란 버튼, 흰 본문 / 나눔붓글씨 + Noto Sans KR
+   LAYOUT: 첫 화면은 표어와 예배 버튼, 안쪽 화면은 한 줄 표 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10181d);--ink:light-dark(#1d2327,#e8edf0);--sub:light-dark(#6b7378,#9aa6ad);--line:light-dark(#e3e6e8,#26323a);--val:light-dark(#1663b6,#7fb6f0);--yel:#f3d763;--dark:#13262d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);word-break:keep-all;font:16px/1.6 'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="wrap">
 
-  <header>
-    <h1>센텀장로교회 주보</h1>
-    <p>2026년 12월 13일 주일</p>
-  </header>
-
-  <section>
-    <h2>오늘의 말씀</h2>
-    <div class="verse">
-      “여호와는 네게 복을 주시고 너를 지키시기를 원하며”<br>
-      <b>민수기 6:24</b>
-    </div>
+<style>
+.hero{background:linear-gradient(rgba(15,32,38,.55),rgba(15,32,38,.75)),url("data:image/jpeg;base64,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K2MrBRRSVKAWikopiCjFFFABijFFFMAooooCwUUUUBYKKKKACiiigAoopaAEopeKOKAEopeKOKAExRS8UUAJSUtJQAUuaSigAooooELSUtFACUUUUAJRS0UwEopaKAEopaKADFJS0UAJRRS0AJRS0UAFFFFABRRRQAUUUUAFNp1JigQmKMUuKMUCExSUpooASilooASilooEJRRiigApKXFJQAUUtFMdjoZW5qLdTpjzUVcCR67ZJuozTM0maqxNx5OabRSUxBSGlpppiENNNONNNMhkbCkpxFMNUjNgTTGpxpKohjKaaeetMJqiWAoNJS0yQozRSUWHccDTg1MFKDSsO5LnNBpgajdSsFxSKYRT91NNMQwikxTjSUCsJijFLRTEJijFLRQAmKMUtJQAUUYpaAExQRS0dKYhuKXpQTQAWqWy0WLQ/PV245jqnbxlWyatyMGTANYS3OhPQzGHzGkp8ikNTK1iYyDFGKKWtGZCUYpaKlDExRilopiExRilooATFGKWigYmKMUtFMBMUYpaKAExRilooATFGKWigQmKKWjFADaKdijFAxtFOxRigBtLS4ooAbRSkUmKACilxRSEJRS0UCEopaKBiUUUUwCiiigAooooAKKKKAEopaSgQUUUUAFFFFABSUtFACUUtFMQlFFFABS0lFAC0UlFAAaKKKACiiigBKKWjFAhKMUtJQAUUUUAJRS0UwNyfrUdSTnmoq4YnqtimkzQaSrJuOopKTNAhaSjNFACYpDTqQ0XFYjNMIqUimEVSZLRHSGn4ppFXczaGmo2FPJ5pppmbG0uaMUVRIUUUUwCiiikMKM0UlIBc0uaTFJQA7FJilBpaAG4pKdSYpiEopaSgAooooAKKKKBMKCM0UopAgUZ4qxGgHao415qZSoNQzaMSTaSOKhbehq2hU9Ke0IYVk2bRiVAquvPWq8kW01ee3K8ioJeBVxZM4lTFL2oPWkra5yvcWkoFFABRRRQAUUUUAFFFFABRRRQMKKKKACiiigAooooEFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFACUUtFACUhFOooAbS0uKKAEopaKAEopaKAG0mKdRQIbijFOooAbijFOooAbiinUlMQlFLSUAGKMUUUAGKSlooASilooASilpKACiiigAooooAKMUUUAGKMUUUAGKKKKLiNm4PNQ7qmuKr1yxPSkP3UA0yjNVYm5ITTSabnNIaLCuOBp2ajzShqLBckopm6lzSsO4uKQrSbqN1NCbEIqJqlLCo25qkZsiIyaNtP6UhNWZsYRSGnGm4p3JsJRS4pMUwAUtIBS0hXCkpaKBiZpKWimAUZoxSUALmjNGKKBBSUtGKAEooozQAUUuaKBCU5Bk03FTRLipZcULjaKilk2jNWHxiqc4ytTuap2LFnchm5rR84cVz9sxjlyelagnRsc1jJG0JGjkMlUroADipoZVZcA1DdDiiG5VTYonrRijvRXStjgluGKSlpKYBRRRQIKKKKACiiloGJRS0UAJRS0lABRRS0AJRS0UAJRS0UAJRRRQAUUUUCCiiloASilooASilpKBhRRRQAUUUUAFLSUUAFFFFABRRRQAUUUUAJRS0UEiUUtJQAUUtFACGkpaKYBijFFHWgBMUYpcUtAxuKSnUlAhKKdikpAJRS0UwEopaSgQUUUUAFJS0YoASilxRigAxRSiikBsXFVSat3AqqwrmgejMTNFN706tDO4lLmkNJmgVx2KMUA04GkAgFBFOoIzSKIiabuNSFaYVxTJbG5ozSE4puatGbY4mkppozTJHUhpM0UxBSGlpKYgooopiCiiikOwUUuw0bTSuFmJijFLg0mDRcFFiUU8Rk0FCKLjaYwijFLg0UXJsxMUYpwBNOEZNFxqJHRUhjNMK4oTKcQHWpQcCoulKDk0mCJm5Wqsp4q03EdU5ehqUUOt7cS1cSwxVbT5AJMGtctxkVlN6m9NEENt5ZzSXX3asKxIqC56VMdzSexnkc0lOPWm11I4ZbhRS0UxMSilxRigQlFLijFACUUuKKAEopaKAEopaMUAJRS4ooASilooASilooASilxRigBKKXFGKAEopcUUAJRS0UAJRS0YoASilxRigBKKWigBKKWigBKKWigBKKWkoAKKKKACilopXASjFLingUXHYjxRipNtG2i47EeKMVLtzR5dK4cpFik71MY6bsp3DlI80lPK00jFO4rCYoxS0UEsKSlooEJSU6koATFFLRQISilooGJRS4pMUDCijFOAoCw2in7KKkdjYmGTVd14q1KOaiK5rniz0JoptwaQNUsqVXPBrRHPIk60U3OKTdVWIuPFLmo91LupWLTJQaXdUIajJoHclLVGz00k0w5ppEtgxzSUEUlUjJi5pKKKYBS0lLQAUlLRQISjrRUsaZqW7DSuR7TUsceTU6w8VMkIFZuRvGAxYRigwCrAWnYFRzmypopNb+1NEFXiBRtFHMP2aKoix2oaIVZK03ZmjnJ9mU2h9Ki8o5rR8vNIYRRzk+zKkcXtU4jFP2Yp2OKOYfsyBoxVeRMVdYVXlGRVxZE42KZ60Dg05lwabWpgTnmOqsg+U1ZH+rqCQcVJRXgOyYVsiYeWOayI4tz8HmrixSbcVlM2gX4XBFR3HIpkMbr1p833amO5c9igetJTm602upbHFLcKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAFOxTaXNIYtGcUmaSgY8NTgc1HmlDUDJRTxUKnNSrUstCkCkKiloqbjsMK1Ey1YIqNhVJktFfFFSYpCKszaG0GjvRQQ0NpaWkpisFJS0UDsJRS4pcUCsNop2KQigdgFPAFMApwoKsScUUCioLsa0vWoSall61F2rmid0iGU8VVY81alqo/WtUc0wzSZpKK1RiLml602nDrQNDgKdim5xTg2akq4EVGRUlIRTQmRUU4im1SIYUlL1ophYSlpKWkIKKBRmkMUDJqzClQxLk1ejXArOTN6cbj1FSCmgYpw5rFs6YxCilpp4qTQXFLikBp1AkxMUEUtFA2IBS0tIaBDCKMUtBoAiccVVkbFXH6VQn61rAwqETnNMzS00jmtzj6lhfuVBL0NSqfkqGXoaktFeEt53BrajcBACOawomInrbiAMYOaykdECVMk0k4G2nR802c8VMdy57Ge/3qbTn602upbHFJahRRRQISilooASilooASilooEJRRS0AJRS0UAJRS0UDEopaKBCUUtFACUUtFACUUtFACUUtFACUUtFACUUtFACUUtFAxKKWigBKKWigBKKWigBKKWigQlFLRQAUUUUWAMUlLmkNABRRS0AOTrUy1CtSqalmsWPNNzQTTc81DRdx9NagGlIoQmREc0hHFPIpCKtEWIiKSnGkqiGhDSYpwFOCUCSGhacEqRUpwWk2WokYSl8upQKdip5i+Ur7KNlT7aCtHMHKV9lG2piKYRRcXKJiinYooHY0ZTzUBapJzg1WZ6xidMmOYg1C8eelOBJNPHSrMWrlfyjTShFWxg01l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") center/cover;color:#fff}
+.top{max-width:900px;margin:0 auto;padding:18px 20px 0;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:baseline;gap:8px;text-decoration:none}
+.logo b{color:var(--yel);font-size:26px;font-weight:700;letter-spacing:-.02em}
+.logo b::before{content:"✝";margin-right:6px}
+.logo span{font-size:15px;font-weight:700}
+.menu-btn{background:none;border:0;color:#fff;width:44px;height:44px;font-size:26px}
+nav.main{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 22px;padding:22px 16px 18px}
+nav.main a{text-decoration:none;font-size:16px;padding:6px 2px;border-bottom:2px solid transparent}
+nav.main a.on{border-color:var(--yel);color:var(--yel)}
+.drawer{display:none;max-width:900px;margin:0 auto;padding:0 20px 14px}
+.drawer.open{display:grid;gap:2px}
+.drawer a{display:block;padding:10px 4px;border-top:1px solid rgba(255,255,255,.15);text-decoration:none}
+.home{min-height:calc(100svh - 130px);padding:10px 20px 60px;display:flex;flex-direction:column;align-items:center}
+.motto{font-family:'Nanum Brush Script',cursive;color:#ffe08a;font-size:clamp(46px,12vw,78px);line-height:1;text-align:center;margin:20px 0 6px;text-shadow:0 3px 14px rgba(0,0,0,.5)}
+.motto{margin-bottom:34px}.motto small{display:block;color:#ffb48a;font-size:.62em;margin-bottom:6px}
+.verse{font-size:14px;color:#dfe7ea;text-align:center;margin:8px 0 34px;opacity:.9}
+.date{font-size:15px;color:#fff;background:rgba(0,0,0,.28);padding:4px 14px;border-radius:20px;margin-bottom:16px}
+.btns{width:100%;max-width:560px;display:grid;gap:10px}
+.btns a{display:block;background:var(--yel);color:#1b1b1b;text-align:center;text-decoration:none;font-size:20px;font-weight:700;padding:11px 10px;border-radius:5px;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+.btns a span{font-weight:500;font-size:15px;margin-left:6px;opacity:.75}
+.foot-home{margin-top:34px;font-size:13px;color:#cfd8dc;text-align:center}
+.foot-home a{color:#ffe08a}
+</style>
+<header class="hero" id="hero">
+  <div class="top">
+    <a class="logo" href="#home"><b>센텀장로교회</b><span>주보</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false">☰</button>
+  </div>
+  <div class="drawer" id="drawer"></div>
+  <nav class="main" id="nav"></nav>
+  <section class="home" id="v-home">
+    <div class="date" id="homeDate"></div>
+    <h1 class="motto"><small>2026 표어</small>말씀으로 거룩하여지는 교회</h1>
+    <div class="btns" id="btns"></div>
+    <p class="foot-home">부산광역시 해운대구 해운대로 191번길 34-10 · 051-783-1004<br><a href="https://www.centum.org/">센텀장로교회 홈페이지</a></p>
   </section>
+</header>
 
-  <section>
-    <h2>예배 순서 (주일 오전 11시)</h2>
-    <table>
-      <tr><td>예배로 부름</td><td>인도자</td></tr>
-      <tr><td>찬송</td><td>○○장</td></tr>
-      <tr><td>대표기도</td><td>○○○ 장로</td></tr>
-      <tr><td>성경봉독</td><td>○○ ○:○~○</td></tr>
-      <tr><td>설교</td><td>"설교 제목" / ○○○ 목사</td></tr>
-      <tr><td>헌금</td><td>다함께</td></tr>
-      <tr><td>축도</td><td>○○○ 목사</td></tr>
-    </table>
-  </section>
+<style>
+.page{max-width:900px;margin:0 auto;padding:30px 20px 70px;display:none}
+.page.show{display:block}
+.page h2{font-size:22px;text-align:center;margin:0 0 6px;letter-spacing:-.02em}
+.page .lead{text-align:center;color:var(--sub);font-size:15px;margin:0 0 18px}
+.rows{list-style:none;margin:0;padding:0}
+.rows li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:15px 2px;border-bottom:1px solid var(--line)}
+.rows .k{font-size:15px;color:var(--sub);flex:none}
+.rows .v{color:var(--val);font-weight:700;font-size:17px;text-align:right}
+.rows .v small{display:block;font-weight:500;font-size:14px;color:var(--sub)}
+.rows li.title .v{font-size:19px}
+.back{display:inline-block;margin-top:26px;padding:12px 18px;border:1px solid var(--line);border-radius:6px;text-decoration:none}
+.box{border:1px solid var(--line);border-radius:10px;padding:18px 18px 8px;margin-bottom:16px}
+.box h3{margin:0 0 10px;font-size:18px;color:var(--val)}
+.box ul{margin:0 0 10px;padding-left:20px}
+.box li{margin-bottom:8px}
+.box b{font-weight:700}
+.note{font-size:13px;color:var(--sub);text-align:center;margin-top:20px}
+</style>
+<main id="pages"></main>
 
-  <section>
-    <h2>교회 소식</h2>
-    <ul>
-      <li>12월 20일(주일) 오후 1:30 졸업예식 및 성탄큰잔치</li>
-      <li>12월 25일(금) 오전 11:00 성탄축하예배</li>
-      <li>12월 31일(목) 오후 11시 블레싱데이 · 1월 1일 0시 송구영신예배</li>
-    </ul>
-  </section>
+<script>
+{
+/* ======================================================
+   매주 이 아래 내용만 고치면 됩니다.
+   ====================================================== */
+const DATE = "2026년 12월 6일 주일";
+const WORSHIP = [
+  {id:"sun1", name:"주일 1부 예배", time:"오전 9:00", rows:[
+    ["인도","이효성 목사"],["입례송","113장"],["신앙고백","다같이"],["찬양","105장 (통105)"],
+    ["기도","임상호 안수집사"],["봉헌","내게 있는 향유옥합 3절 · 다같이"],
+    ["성경봉독","여호수아 5:6-12 (구 325P)"],["설교","이효성 목사"],["말씀","잘 되고 잘 사는 길"],["축도","이효성 목사"]]},
+  {id:"sun2", name:"주일 2부 예배", time:"오전 11:00", rows:[
+    ["인도","이효성 목사"],["입례송","113장"],["신앙고백","다같이"],["찬양","105장 (통105)"],
+    ["기도","김경환 장로"],["찬양대","시온찬양대"],["봉헌","내게 있는 향유옥합 3절 · 다같이"],["특송","이신재 · 임예지 성도"],
+    ["성경봉독","여호수아 5:6-12 (구 325P)"],["설교","이효성 목사"],["말씀","잘 되고 잘 사는 길"],["축도","이효성 목사"]]},
+  {id:"pm", name:"주일 오후예배", time:"오후 2:00", note:"7여전도회 헌신예배", rows:[
+    ["인도","조은주 집사 (회장)"],["신앙고백","다같이"],["찬양","408장 (통466)"],["기도","강선미 권사 (총무)"],
+    ["특송","7여전도회 회원"],["성경봉독","윤수정 집사 (서기)"],["성경","에스겔 37:1-6 (구 1210P)"],
+    ["설교","배영환 전도사"],["말씀","놀라운 사랑"],["주기도","다같이"]]},
+  {id:"wed", name:"수요예배", time:"오후 7:30", rows:[
+    ["찬송","다같이"],["기도","김경희 집사"],["특송","18 · 20 사랑방"],["성경","히브리서 9:25-28 (신 383P)"],
+    ["설교","이효성 목사"],["말씀","24. 성찬에 관하여 Ⅱ"],["축도","이효성 목사"]]},
+  {id:"fri", name:"금요주보기도회", time:"오후 9:00", rows:[["찬양 인도","이성규 목사"],["기도회 인도","이성규 목사"],["장소","비전홀"]]},
+  {id:"dawn", name:"새벽예배", time:"새벽 5:00", rows:[["주일 ~ 금요일","담당교역자"],["토요일","온라인 새벽예배"]]}
+];
+const NEWS = [
+  {t:"환영", items:["오늘 처음 오신 분들과 등록하신 분들을 진심으로 환영합니다.","처음 방문하신 분들은 1층 새가족실(101호)에 인도자와 함께 들러주시면 감사하겠습니다.","방문하신 모든 분들은 새가족교육 6주를 이수하셔야 정식교인으로 등록되실 수 있습니다."]},
+  {t:"기도", items:["<b>미래</b>를 <b>준비</b>하는 교회 되게 하소서.","<b>2세</b>를 <b>책임</b>지는 교회 되게 하소서.","<b>선교</b>를 <b>우선</b>하는 교회가 되게 하소서."]},
+  {t:"예배 & 모임", items:["오늘(6일)은 <b>대강절 둘째주일</b>입니다.","오늘(6일) 오후예배는 <b>7여전도회 헌신예배</b>로 모입니다.","<b>매주 금요일 금요중보기도회가 있습니다.</b> 시간·장소: 오후 9시, 비전홀","<b>예결산위원모임</b>이 있습니다. 시간·장소: 오후 1시, 새가족실","다음 주일(13일) <b>예결산심의 제직회</b>와 <b>기관총회</b>가 있습니다. 2027년도 새롭게 바뀌는 기관으로 모여주시길 바랍니다."]},
+  {t:"알림", items:["다음 주일(13일) <b>평남노회 남선교회 부산연합회 정기총회</b>가 있습니다. 시간·장소: 오후 3시, 구남교회","다음 주일(13일) <b>교회 회계감사</b>가 있습니다.","<b>[2027년도 변화되는 교회생활 안내]</b> 새벽예배 시간이 오전 5시 30분으로 변경됩니다. 주일새벽예배는 개인기도시간을 드리는 것으로 변경됩니다.","교회 김장에 함께해주신 모든 분들께 감사드립니다.","<b>2027년도 달력</b>이 나왔습니다. 사랑방 리더를 통해 받아가주시길 바랍니다."]},
+  {t:"12월 교회주요행사", items:["6일(주일) 대강절 둘째주일, 예결산위원모임","13일(주일) 대강절 셋째주일, 기관별 정기총회, 예결산 심의제직회, 남선교회 연합회 정기총회","20일(주일) 대강절 넷째주일, 성탄큰잔치, 예결산 심의공동의회, 정기당회","25일(금) 성탄절, 성탄새벽예배, 성탄축하예배, 성탄칸타타, 청기지임명","27일(주일) 은퇴찬하예식, 사랑방큰모임","31일 블레싱데이, 송구영신예배"]}
+];
+const MEMBERS = [
+  {t:"생일", items:["정형도 김남기 김종란 홍해숙 정미희 조은희 차선용 김재희"]},
+  {t:"감사", items:["금일 반찬 채소: 강태옥, 김지영A 성도","떡, 과일: 박재섭 안수집사, 심옥점 권사"]},
+  {t:"별세", items:["故 김성식 님 (최인호 성도 빙부)"]},
+  {t:"결혼", items:["<b>신충훈 형제</b> (신만우 안수집사, 김경희 집사 아들) · 12월 12일(토) 오후 2시 30분 · 디엘웨딩홀 3층 아모르홀 · 교회출발 오후 1시 30분","<b>정서윤 자매</b> (정진일, 조은주 집사 딸) · 12월 12일(토) 오후 4시 · 컨벤호텔 1층 브리에가든홀 · 교회출발 오후 1시 30분"]}
+];
+const COLUMN = {title:"목회칼럼", body:"이번 주 목회칼럼이 올라오면 이곳에 실립니다."};
+/* ====================================================== */
 
-  <section>
-    <h2>예배 안내</h2>
-    <table>
-      <tr><td>주일예배</td><td>오전 9:00 · 11:00</td></tr>
-      <tr><td>수요예배</td><td>오후 7:30</td></tr>
-      <tr><td>금요예배</td><td>오후 9:00</td></tr>
-      <tr><td>새벽예배</td><td>오전 5:00</td></tr>
-    </table>
-  </section>
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const MENU = [["home","홈"],["news","교회소식"],["members","교우동정"],["column","목회칼럼"]];
+document.getElementById('homeDate').textContent = DATE;
+document.getElementById('nav').innerHTML = MENU.map(([h,t])=>`<a href="#${h}" data-h="${h}">${t}</a>`).join('');
+document.getElementById('drawer').innerHTML = MENU.concat(WORSHIP.map(w=>[w.id,w.name])).map(([h,t])=>`<a href="#${h}">${esc(t)}</a>`).join('');
+document.getElementById('btns').innerHTML = WORSHIP.map(w=>`<a href="#${w.id}">${esc(w.name)}<span>${esc(w.time)}</span></a>`).join('');
+const back = `<a class="back" href="#home">← 처음으로</a>`;
+const boxes = list => list.map(b=>`<div class="box"><h3>${esc(b.t)}</h3><ul>${b.items.map(i=>`<li>${i}</li>`).join('')}</ul></div>`).join('');
+document.getElementById('pages').innerHTML =
+  WORSHIP.map(w=>`<section class="page" id="v-${w.id}"><h2>${esc(DATE.replace(' 주일',''))} ${esc(w.name)}</h2>${w.note?`<p class="lead">${esc(w.note)}</p>`:'<p class="lead"></p>'}<ul class="rows"><li><span class="k">예배시간</span><span class="v">${esc(w.time)}</span></li>${w.rows.map(([k,v])=>`<li class="${k==='말씀'?'title':''}"><span class="k">${esc(k)}</span><span class="v">${esc(v)}</span></li>`).join('')}</ul>${back}</section>`).join('')
+  + `<section class="page" id="v-news"><h2>교회소식</h2><p class="lead">${esc(DATE)}</p>${boxes(NEWS)}${back}</section>`
+  + `<section class="page" id="v-members"><h2>교우동정</h2><p class="lead">${esc(DATE)}</p>${boxes(MEMBERS)}${back}</section>`
+  + `<section class="page" id="v-column"><h2>${esc(COLUMN.title)}</h2><p class="lead">${esc(DATE)}</p><div class="box"><p>${esc(COLUMN.body)}</p></div>${back}</section>`;
 
-  <footer>센텀장로교회</footer>
-</div>
+const home = document.getElementById('v-home');
+function route(){
+  const h = (location.hash||'#home').slice(1);
+  const known = h==='home' || document.getElementById('v-'+h);
+  const cur = known ? h : 'home';
+  home.style.display = cur==='home' ? '' : 'none';
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('show', p.id==='v-'+cur));
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on', a.dataset.h===cur));
+  drawer.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false');
+  if(cur!=='home') window.scrollTo(0,0);
+}
+const drawer = document.getElementById('drawer'), menuBtn = document.getElementById('menuBtn');
+menuBtn.addEventListener('click',()=>{const o=drawer.classList.toggle('open');menuBtn.setAttribute('aria-expanded',o)});
+window.addEventListener('hashchange',route);
+route();
+}
+</script>
 </body>
 </html>
