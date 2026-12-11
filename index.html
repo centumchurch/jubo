@@ -12,7 +12,7 @@
    COLOUR and TYPE: 남색 #173550, 미색 바탕, 금빛 포인트 / Pretendard·Noto Sans KR
    LAYOUT: 머리띠 → 예배시간 → 타일 6개 → 아래 고정 메뉴 */
 *{box-sizing:border-box;min-width:0}
-html{font-size:18px}
+html{font-size:18px;--s:1}
 body{margin:0;background:#e7e8e6;color:#173550;font-family:'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;font-size:1rem;line-height:1.6;word-break:keep-all}
 main{max-width:480px;margin:auto;background:#f7f6f1;min-height:100vh;padding-bottom:85px;box-shadow:0 0 45px #172d4420}
 h1,h2,h3,p{margin:0}
@@ -66,26 +66,26 @@ header{background:white}
 
 <style>
 .content{padding:18px 16px}
-.card{background:white;border:1px solid #e4e3dd;border-radius:12px;padding:17px;margin-bottom:14px;box-shadow:0 3px 12px #172d4405}
-.card h3{font-size:1.08rem;margin-bottom:6px}
-.schedule-title{padding-bottom:10px;border-bottom:1px solid #e7e5df;margin-bottom:0}
-.times{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px;text-align:center;margin-top:12px}
-.times button{padding:10px 4px 8px;font-size:.85rem;border-radius:12px;min-height:84px;background:#f1f4f7;border:1px solid #d5dde5;box-shadow:0 3px 0 #c9d3dd;transition:transform .08s,box-shadow .08s}
+.card{font-size:calc(1rem * var(--s));background:white;border:1px solid #e4e3dd;border-radius:12px;padding:17px;margin-bottom:14px;box-shadow:0 3px 12px #172d4405}
+.card h3{font-size:1.08em;margin-bottom:6px}
+.card h3.schedule-title{font-size:1.08rem;padding-bottom:10px;border-bottom:1px solid #e7e5df;margin-bottom:0}
+.times{font-size:calc(1rem * var(--s));display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px;text-align:center;margin-top:12px}
+.times button{padding:10px 4px 8px;font-size:.85em;border-radius:12px;min-height:84px;background:#f1f4f7;border:1px solid #d5dde5;box-shadow:0 3px 0 #c9d3dd;transition:transform .08s,box-shadow .08s}
 .times button:hover{background:#e7edf3;filter:none}
 .times button:active{transform:translateY(3px);box-shadow:0 0 0 #c9d3dd}
-.times strong{display:block;font-size:1.15rem;line-height:1.3}
-.times em{display:block;font-style:normal;font-size:.68rem;color:#8b7956;margin-top:2px}
+.times strong{display:block;font-size:1.35em;line-height:1.3}
+.times em{display:block;font-style:normal;font-size:.8em;color:#8b7956;margin-top:2px}
 .section-title{display:flex;align-items:baseline;justify-content:space-between;margin:24px 0 12px;gap:6px}
 .section-title h2{font-size:1.3rem;letter-spacing:-.04em}
 .section-title small{font-size:.55rem;letter-spacing:.1em;color:#746c58}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid{font-size:calc(1rem * var(--s));display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .tile{border:1px solid #e3e3dd;border-radius:12px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;min-height:112px;padding:15px;gap:12px;font-weight:700}
 .grid .tile:last-child:nth-child(odd){grid-column:1/-1;min-height:84px}
 .tile-top{display:flex;align-items:center;justify-content:space-between}
 .tile-top>span{color:#8b7956}
 .tile svg,nav svg{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.tile-label{display:block;font-size:1.08rem;letter-spacing:-.035em}
-.tile small{display:block;letter-spacing:.07em;font-weight:500;color:#66717b;font-size:.55rem}
+.tile-label{display:block;font-size:1.08em;letter-spacing:-.035em}
+.tile small{display:block;letter-spacing:.07em;font-weight:500;color:#66717b;font-size:.51em}
 .wide{width:100%;margin-bottom:10px;text-align:left;border:1px solid #e4e3dd;min-height:54px;display:flex;justify-content:space-between;gap:10px}
 .wide.on{border-color:#173550;background:#edf1f4;font-weight:700}
 .muted{color:#64748b;font-size:.85rem}
@@ -104,7 +104,7 @@ h2.ptitle{font-size:1.3rem;margin-bottom:2px}
 .list{margin:0;padding-left:1.1em}
 .list li{margin-bottom:8px}
 .acct{font-variant-numeric:tabular-nums;white-space:nowrap}
-.copy{border:1px solid #cbd5e1;padding:6px 10px;font-size:.75rem;min-height:36px;margin-left:8px}
+.copy{border:1px solid #cbd5e1;padding:6px 10px;font-size:.75em;min-height:36px;margin-left:8px}
 .return{width:100%;border:0;margin-top:16px;min-height:54px;background:#173550;color:white;font-weight:700;box-shadow:0 3px 0 #0d2133}
 .return:hover{background:#21476a;filter:none}
 .return:active{transform:translateY(3px);box-shadow:none}
@@ -112,7 +112,7 @@ footer{text-align:center;font-size:.72rem;color:#64748b;padding:20px 8px}
 nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);display:flex;background:white;border-top:1px solid #ddd;padding:6px 0 max(6px,env(safe-area-inset-bottom));z-index:2;box-shadow:0 -4px 18px #172d4409}
 nav button{flex:1;display:flex;flex-direction:column;align-items:center;padding:6px;font-size:.75rem;color:#64748b;min-height:52px;border-radius:8px}
 nav button.active{color:#173550;font-weight:700;background:#edf1f4}
-@media(max-width:350px){.tile-label{font-size:.95rem}.times button{font-size:.75rem}}
+@media(max-width:350px){.tile-label{font-size:.95em}.times button{font-size:.75em}}
 </style>
 <section id="content" class="content"></section>
 <footer>대한예수교장로회 센텀장로교회<br>부산광역시 해운대구 해운대로 191번길 34-10 · 051-783-1004<br><a href="https://www.centum.org/">센텀장로교회 홈페이지</a></footer>
@@ -361,7 +361,7 @@ function render(){
   $('nav').innerHTML = [['홈','home','home'],['예배','book','order'],['소식','news','news'],['전체','menu','menu']].map(x=>`<button class="${p===x[2]?'active':''}" data-go="${x[2]}">${icon(x[1])}${x[0]}</button>`).join('');
 }
 let curFont = 18;
-function font(n){ curFont = n; document.documentElement.style.fontSize = n+'px'; document.querySelectorAll('[data-font]').forEach(b=>b.setAttribute('aria-pressed', +b.dataset.font===n)); try{localStorage.setItem('centum-font',n)}catch(e){} }
+function font(n){ curFont = n; document.documentElement.style.setProperty('--s', n/18); document.querySelectorAll('[data-font]').forEach(b=>b.setAttribute('aria-pressed', +b.dataset.font===n)); try{localStorage.setItem('centum-font',n)}catch(e){} }
 
 document.addEventListener('click', e=>{
   const b = e.target.closest('button'); if(!b) return;
