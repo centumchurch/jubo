@@ -100,6 +100,7 @@ h2.ptitle{font-size:1.3rem;margin-bottom:2px}
 .tabs .active{background:#173550;color:white;border-color:#173550}
 .line{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;padding:12px 0;border-bottom:1px solid #eee}
 .line:last-child{border:0}
+.line.word span:last-child{color:#173550;font-weight:800;font-size:1.1em}
 .line span:last-child{color:#41566b;text-align:right;margin-left:auto}
 .sermon{font-size:1.2rem;font-weight:700;color:#173550}
 .list{margin:0;padding-left:1.1em}
@@ -341,7 +342,7 @@ function body(p){
   if(p==='order'){
     const w = wfind(svc) || is.WORSHIP[0];
     const sermon = w.rows.find(r=>r[0]==='말씀');
-    return H(esc(w.name), `${esc(is.DATE)} · ${esc(w.time)}`) + `<div class="card">${w.rows.map(r=>`<div class="line"><strong>${esc(r[0])}</strong><span>${esc(r[1])}</span></div>`).join('')}</div>` + ret;
+    return H(esc(w.name), `${esc(is.DATE)} · ${esc(w.time)}`) + `<div class="card">${w.rows.map(r=>`<div class="line${r[0]==='말씀'?' word':''}"><strong>${esc(r[0])}</strong><span>${esc(r[1])}</span></div>`).join('')}</div>` + ret;
   }
   if(p==='news') return head('교회 소식') + boxes(is.NEWS) + ret;
   if(p==='people') return head('교우 소식') + boxes(is.MEMBERS) + ret;
