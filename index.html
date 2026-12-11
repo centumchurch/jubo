@@ -91,9 +91,11 @@ header{background:white}
 .wide.on{border-color:#173550;background:#edf1f4;font-weight:700}
 .muted{color:#64748b;font-size:.85rem}
 h2.ptitle{font-size:1.3rem;margin-bottom:2px}
-.phead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-.pfont{display:flex;gap:4px;margin-left:auto}
-.pfont button{border:1px solid #d9dcd9;padding:6px 9px;min-height:40px;font-size:.72rem;border-radius:10px}
+.phead{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:12px}
+.phead>div:first-child{flex:1 1 auto;min-width:0}
+.pfont{display:flex;gap:6px;flex:none}
+.fontrow{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:4px;font-size:.8rem;color:#41566b}
+.pfont button{border:1px solid #d9dcd9;padding:7px 10px;min-height:44px;font-size:.8rem;border-radius:10px;white-space:nowrap}
 .pfont button[aria-pressed=true]{background:#173550;color:white}
 .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
 .tabs button{padding:10px 4px;font-size:.9rem;border:1px solid #dedfdc;min-height:48px;border-radius:10px}
@@ -335,9 +337,9 @@ function body(p){
       <div class="grid">${MENUS.filter(m=>m[0]!=='order').map(m=>`<button class="tile" data-go="${m[0]}"><span class="tile-top">${icon(m[2])}<span aria-hidden="true">↗</span></span><span class="tile-label">${m[1]}<small>${m[3]}</small></span></button>`).join('')}</div>`;
   }
   const fb = `<div class="pfont" aria-label="글씨 크기">${[[18,'기본'],[21,'크게'],[24,'아주 크게']].map(([n,t])=>`<button data-font="${n}" aria-pressed="${curFont===n}">${t}</button>`).join('')}</div>`;
-  const H = (t,sub,extra='')=>`<div class="phead"><div><h2 class="ptitle">${t}</h2><p class="muted">${sub}</p></div>${fb}</div>${extra}`;
+  const H = (t,sub,extra='')=>`<div class="phead"><div><h2 class="ptitle">${t}</h2><p class="muted">${sub}</p></div></div>${extra}`;
   const head = (t)=>H(t, esc(is.DATE));
-  const ret = `<button class="return" data-go="home">⌂ 주보 홈으로 돌아가기</button>`;
+  const ret = `<div class="fontrow"><span>글씨 크기</span>${fb}</div><button class="return" data-go="home">⌂ 주보 홈으로 돌아가기</button>`;
   if(p==='menu') return H('전체 메뉴','원하는 메뉴를 누르세요') + MENUS.map(m=>`<button class="wide" data-go="${m[0]}"><span>${m[1]}</span><span>›</span></button>`).join('');
   if(p==='order'){
     const w = wfind(svc) || is.WORSHIP[0];
