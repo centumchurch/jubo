@@ -302,8 +302,7 @@ function page(){ const h = location.hash.slice(1); return ['menu',...MENUS.map(m
 function hero(p){
   const is = LIST[cur];
   if(p !== 'home') return `<button class="back" data-go="home">‹ 주보 홈으로</button>`;
-  return `<div class="hero"><div class="hero-art" role="img" aria-label="센텀장로교회 건물"><svg viewBox="0 0 40 60" aria-hidden="true"><path d="M20 4V56M6 18H34" stroke="#e8d2a1" stroke-width="5" stroke-linecap="round"/></svg></div>
-    <div class="hero-copy"><p class="edition">SUNDAY WORSHIP · ${esc(dot(is.DATE))}</p><h1>주일예배 주보</h1><p class="motto">${esc(MOTTO)}</p></div></div>`;
+  return `<div class="hero"><div class="hero-copy"><p class="edition">SUNDAY WORSHIP · ${esc(dot(is.DATE))}</p><h1>주일예배 주보</h1><p class="motto">${esc(MOTTO)}</p></div></div>`;
 }
 const boxes = list => list.map(b=>`<article class="card"><h3>${esc(b.t)}</h3><ul class="list">${b.items.map(i=>`<li>${i}</li>`).join('')}</ul></article>`).join('');
 const wfind = id => LIST[cur].WORSHIP.find(w=>w.id===id);
