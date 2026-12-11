@@ -341,9 +341,7 @@ function body(p){
   if(p==='order'){
     const w = wfind(svc) || is.WORSHIP[0];
     const sermon = w.rows.find(r=>r[0]==='말씀');
-    return head('예배 순서') + `<div class="tabs">${is.WORSHIP.map(x=>`<button class="${x.id===w.id?'active':''}" data-svc="${x.id}">${esc(x.name.replace('주일 ',''))}</button>`).join('')}</div>
-      <article class="card"><h3>${esc(w.name)} · ${esc(w.time)}</h3>${w.note?`<p class="muted">${esc(w.note)}</p>`:''}${sermon?`<p class="sermon">「 ${esc(sermon[1])} 」</p>`:''}</article>
-      <div class="card">${w.rows.filter(r=>r[0]!=='말씀').map(r=>`<div class="line"><strong>${esc(r[0])}</strong><span>${esc(r[1])}</span></div>`).join('')}</div>` + ret;
+    return H(esc(w.name), `${esc(is.DATE)} · ${esc(w.time)}`) + `<div class="card">${w.rows.map(r=>`<div class="line"><strong>${esc(r[0])}</strong><span>${esc(r[1])}</span></div>`).join('')}</div>` + ret;
   }
   if(p==='news') return head('교회 소식') + boxes(is.NEWS) + ret;
   if(p==='people') return head('교우 소식') + boxes(is.MEMBERS) + ret;
