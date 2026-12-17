@@ -131,7 +131,7 @@ nav button.active svg{background:#d3e3fd;stroke:#1a5fb4}
 
 <script>window.onerror=function(m,u,l){var c=document.getElementById('content');if(c&&!c.innerHTML)c.innerHTML='<p style="padding:20px;color:#b00020">주보를 불러오지 못했습니다. 휴대폰의 iOS(소프트웨어)를 최신으로 업데이트해 주세요.<br><small>'+m+' ('+l+')</small></p>';};</script>
 <script>
-{
+(function(){
 /* =====================================================================
    주보 내용: 새 주보는 한 주 묶음을 통째로 복사해 ISSUES = [ 바로 아래에 붙이고 고치세요.
    날짜가 최신인 5개만 자동으로 남습니다.
@@ -364,7 +364,7 @@ document.addEventListener('keydown', e=>{ if((e.key==='Enter'||e.key===' ') && e
 let fs = 18; try{ fs = +localStorage.getItem('centum-font') || 18 }catch(e){}
 font(18);
 render();
-}
+})();
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}</script>
 </body>
